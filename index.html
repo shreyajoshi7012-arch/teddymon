@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee7ff">
+<title>A Little Birthday Surprise 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#eee7ff;--lav2:#d9c8ff;--deep:#8063b7;--ink:#55466f;--pink:#ffd9eb;--white:#fffaff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 28%),linear-gradient(135deg,#f6f0ff,#e8dcff 55%,#fceafa);font-family:Nunito,sans-serif;color:var(--ink);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.screen{display:none;min-height:100vh;padding:28px 18px 38px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:flex;animation:fade .65s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{width:min(680px,100%);padding:clamp(22px,5vw,42px);background:#ffffffc9;border:2px solid #fff;border-radius:32px;box-shadow:0 18px 55px #8063b729;backdrop-filter:blur(8px);position:relative;z-index:2}
+h1,h2{margin:0 0 12px}
+h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1.12;color:#795db1}
+h2{font-size:clamp(1.65rem,5vw,2.5rem);color:#795db1}
+.script{font-family:Pacifico,cursive;color:#9a78c8;font-weight:400}
+.subtitle{font-size:clamp(1rem,3.5vw,1.18rem);line-height:1.65;margin:8px auto 20px;max-width:520px}
+.board{display:inline-block;background:#fff9e9;border:7px solid #bd9a73;border-radius:13px;padding:12px 22px;margin:10px auto 20px;box-shadow:0 8px 0 #9c795d;transform:rotate(-2deg);font-weight:900;font-size:clamp(1.05rem,4vw,1.55rem);color:#765b86}
+.cartoon{font-size:clamp(6rem,23vw,10rem);line-height:1.1;display:block;filter:drop-shadow(0 9px 5px #8063b722);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{padding:13px 29px;border-radius:999px;font-weight:900;font-size:1.05rem;box-shadow:0 6px 0 #00000012;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.yes{background:#a98bd8;color:white}.no{background:#ffe0ef;color:#9b6285}
+#cryText{min-height:28px;font-weight:800;color:#a36f9a;margin-top:12px}
+.balloon-area{display:grid;grid-template-columns:repeat(4,minmax(55px,1fr));gap:clamp(12px,3vw,24px);width:min(520px,100%);margin:22px auto}
+.balloon{position:relative;height:clamp(86px,20vw,125px);border-radius:50% 50% 45% 45%;color:#fff;font-size:1.7rem;text-shadow:0 2px 4px #5a467455;box-shadow:inset -9px -10px 0 #0000000c, inset 8px 7px 0 #ffffff55;transition:transform .2s,opacity .3s}
+.balloon:after{content:"";position:absolute;bottom:-13px;left:50%;width:2px;height:18px;background:#b69dcf;transform:translateX(-50%)}
+.balloon:before{content:"";position:absolute;top:14px;left:18px;width:12px;height:24px;border-radius:50%;background:#ffffff55;transform:rotate(25deg)}
+.balloon:active{transform:scale(.9)}
+.balloon.popped{opacity:0;transform:scale(1.5) rotate(18deg);pointer-events:none}
+.progress-wrap{height:10px;background:#e8def8;border-radius:20px;overflow:hidden;width:min(390px,90%);margin:10px auto}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#b99ae8,#f5b8dc);transition:width .3s}
+.message-box{min-height:62px;margin:10px auto 0;padding:14px 18px;border-radius:18px;background:#f8f2ff;border:1px dashed #c6afe8;font-weight:800;line-height:1.5;max-width:500px}
+.candle{font-size:clamp(6rem,25vw,10rem);line-height:1.1;cursor:pointer;display:inline-block;animation:bob 2.2s infinite;filter:drop-shadow(0 10px 10px #8063b733);user-select:none}
+.candle-hint{font-weight:900;color:#9674c4}
+.final-letter{font-size:clamp(1.02rem,3.5vw,1.2rem);line-height:1.9;max-width:560px;margin:18px auto 0}
+.final-letter strong{color:#8b69bd}
+.sparkle{position:absolute;opacity:.55;font-size:22px;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{transform:translateY(-12px) rotate(25deg);opacity:1}}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:10;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}
+.tiny{font-size:.88rem;color:#907eaa;margin-top:18px}
+@media(max-width:420px){.balloon-area{grid-template-columns:repeat(3,minmax(58px,1fr));max-width:300px}.card{border-radius:25px}.screen{padding:18px 12px 28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sparkle" style="top:8%;left:8%">✦</div><div class="sparkle" style="top:18%;right:9%;animation-delay:1s">♡</div><div class="sparkle" style="bottom:12%;left:10%;animation-delay:1.5s">✧</div><div class="sparkle" style="bottom:18%;right:8%;animation-delay:.5s">♡</div>
+
+<section class="screen active" id="page1">
+  <div class="card">
+    <div class="script" style="font-size:1.45rem">pssst... a tiny surprise! 💜</div>
+    <span class="cartoon" id="cartoon" aria-label="cute cartoon bear">🧸</span>
+    <div class="board">ACCEPT THE GIFT? 🎁</div>
+    <p class="subtitle">I brought you a little something. It is very cute, very special, and absolutely impossible to refuse. Hehe! ✨</p>
+    <div class="buttons">
+      <button class="btn yes" onclick="acceptGift()">YES, GIMME! 💜</button>
+      <button class="btn no" onclick="sayNo()">NOPE 🙈</button>
+    </div>
+    <div id="cryText" aria-live="polite"></div>
+    <div class="tiny">P.S. The tiny bear has very big feelings.</div>
+  </div>
+</section>
+
+<section class="screen" id="page2">
+  <div class="card">
+    <div class="script" style="font-size:1.35rem">Yaaay! You accepted! 🎀</div>
+    <h2>A sky full of wishes</h2>
+    <p class="subtitle">Pop every balloon to open your little birthday notes. Tap each one and see what I want you to know. 💌</p>
+    <div class="progress-wrap"><div id="progress"></div></div>
+    <div id="progressText" style="font-weight:900;font-size:.9rem">0 / 8 balloons popped</div>
+    <div class="balloon-area" id="balloonArea"></div>
+    <div class="message-box" id="balloonMessage" aria-live="polite">Pick a balloon, birthday star! 🌟</div>
+    <div id="candlePrompt" style="display:none;margin-top:24px">
+      <p class="subtitle" style="margin-bottom:5px">You found all your little wishes! One last surprise awaits...</p>
+      <div class="candle" role="button" tabindex="0" onclick="openFinal()" onkeydown="if(event.key==='Enter'||event.key===' '){openFinal()}">🕯️</div>
+      <div class="candle-hint">Tap the giant candle to make a wish ✨</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="page3">
+  <div class="card">
+    <div class="script" style="font-size:1.5rem">to my favourite human 💜</div>
+    <div style="font-size:clamp(3.5rem,14vw,6rem);margin:5px 0">🎂💐</div>
+    <h1>HAPPY BIRTHDAY!</h1>
+    <h2 class="script" style="font-size:clamp(2rem,7vw,3rem)">Teddymon 🧸</h2>
+    <div class="final-letter">
+      I hope today reminds you of just how <strong>loved, precious, and wonderful</strong> you are. You deserve days filled with laughter, people who choose you, dreams that come true, and little moments that make your heart feel warm. 💗<br><br>
+      Thank you for being your wonderfully silly, sweet, chaotic self. Never forget that even on the days when life feels a little heavy, you matter more than you know, and you never have to face everything alone.<br><br>
+      May this new year bring you soft mornings, loud laughs, unexpected adventures, endless hugs, and all the happiness your heart can hold. Keep shining, birthday girl. And don't get too proud... you're still a little troublemaker. 😌💕<br><br>
+      <strong>Happy birthday, bestie. I’m always cheering for you. 💜</strong>
+    </div>
+    <div style="font-size:2rem;margin-top:18px">🎈🦋✨💜</div>
+    <button class="btn yes" style="margin-top:20px" onclick="celebrate()">ONE MORE CELEBRATION! 🎉</button>
+  </div>
+</section>
+
+<script>
+const notes = [
+ "You make ordinary days feel a little more magical. Never forget that. ✨",
+ "I hope you smile so much today that your cheeks actually start hurting. 😄",
+ "You deserve the kind of happiness that stays, not just the kind that visits. 💗",
+ "Thank you for being wonderfully, unapologetically YOU. The world needs that sparkle. 🦋",
+ "Whenever you doubt yourself, remember: you are capable of so many beautiful things. 🌷",
+ "May every little wish in your heart find its way to you. 🌙",
+ "You are someone's favourite notification, favourite laugh, and favourite person. 💌",
+ "And finally... a big reminder that you are loved more than words can explain. 🫶"
+];
+const colors=["#c4a8f0","#f4b7d6","#a9d9e8","#f5d28d","#b8d9b2","#e9a9bd","#b8b7f1","#f3bda5"];
+let popped=0;
+function showPage(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function sayNo(){
+ const bear=document.getElementById('cartoon');
+ bear.textContent='🥺';
+ document.getElementById('cryText').textContent='Waaah! The bear is crying... please say yes! 😭💧';
+ document.querySelector('.board').textContent='PLEAAASE? 🥺';
+ document.querySelector('.board').style.transform='rotate(2deg)';
+}
+function acceptGift(){burst();setTimeout(()=>{showPage('page2');makeBalloons();},450);}
+function makeBalloons(){
+ const area=document.getElementById('balloonArea');area.innerHTML='';
+ notes.forEach((note,i)=>{
+  const b=document.createElement('button');b.className='balloon';b.style.background=colors[i];b.setAttribute('aria-label','Pop balloon '+(i+1));b.innerHTML='♡';
+  b.addEventListener('click',()=>{
+   if(b.classList.contains('popped'))return;
+   b.classList.add('popped');b.disabled=true;popped++;
+   document.getElementById('balloonMessage').textContent=note;
+   document.getElementById('progress').style.width=(popped/notes.length*100)+'%';
+   document.getElementById('progressText').textContent=popped+' / '+notes.length+' balloons popped';
+   burstAt(b.getBoundingClientRect());
+   if(popped===notes.length){document.getElementById('candlePrompt').style.display='block';document.getElementById('balloonMessage').textContent='Every balloon had a wish for you. Now make one of your own. 💜';}
+  });
+  area.appendChild(b);
+ });
+}
+function openFinal(){burst();setTimeout(()=>{showPage('page3');},350);}
+function burst(){for(let i=0;i<65;i++)makeConfetti(Math.random()*innerWidth,-20);}
+function burstAt(rect){for(let i=0;i<18;i++)makeConfetti(rect.left+rect.width/2+(Math.random()-.5)*55,rect.top+rect.height/2);}
+function makeConfetti(x,y){const e=document.createElement('i');e.className='confetti';e.style.left=x+'px';e.style.top=y+'px';e.style.background=colors[Math.floor(Math.random()*colors.length)];e.style.animationDuration=(1.8+Math.random()*1.5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3500);}
+function celebrate(){burst();}
+</script>
+</body>
+</html>
